@@ -3,53 +3,125 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SnapDoc: Preview Exporter</title>
-    <style>
-      :root { --brand: #1a73e8; }
-      * { box-sizing: border-box; }
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        margin: 0; color: #202124; background: #f8f9fb;
-        min-height: 100vh; display: flex; align-items: center; justify-content: center;
-        padding: 24px;
-      }
-      .card {
-        background: #fff; max-width: 480px; width: 100%; border-radius: 16px;
-        box-shadow: 0 6px 30px rgba(0,0,0,.08); padding: 40px 36px; text-align: center;
-      }
-      .logo {
-        width: 72px; height: 72px; border-radius: 18px;
-        background: linear-gradient(135deg, #4f7cff, #7c3aed);
-        display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;
-      }
-      .logo span { color: #fff; font-size: 34px; font-weight: 800; }
-      h1 { font-size: 22px; margin: 0 0 4px; }
-      .tag { color: #5f6368; font-size: 14px; margin: 0 0 24px; }
-      p.desc { color: #3c4043; font-size: 14px; line-height: 1.6; margin: 0 0 28px; }
-      .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-      a.btn {
-        text-decoration: none; font-weight: 600; font-size: 14px;
-        padding: 10px 18px; border-radius: 10px; border: 1px solid #dadce0; color: #202124;
-      }
-      a.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
-      footer { margin-top: 28px; color: #9aa0a6; font-size: 12px; }
-    </style>
+    <title>SnapDoc: Save Google Drive Previews as PDF, Word, PowerPoint or Images</title>
+    <meta name="description" content="SnapDoc is a free Chrome extension that saves the pages shown in a Google Drive document preview as a PDF, Word (.docx), PowerPoint (.pptx) or JPEG/PNG images. Page ranges, quality options, 100% local." />
+    <link rel="canonical" href="https://murtazaozdemir.github.io/snapdoc/" />
+    <link rel="icon" href="images/icon128.png" />
+    <link rel="stylesheet" href="style.css" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SnapDoc: Save Google Drive Previews as PDF, Word, PowerPoint or Images" />
+    <meta property="og:description" content="A Chrome extension that exports Google Drive document previews to PDF, Word, PowerPoint or images, processed locally in your browser." />
+    <meta property="og:url" content="https://murtazaozdemir.github.io/snapdoc/" />
+    <meta property="og:image" content="https://murtazaozdemir.github.io/snapdoc/images/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "SnapDoc: Preview Exporter",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Chrome",
+      "url": "https://murtazaozdemir.github.io/snapdoc/",
+      "downloadUrl": "https://chromewebstore.google.com/detail/snapdoc-preview-exporter/olcbfnjipfnchjficmeajjaamajkojde",
+      "image": "https://murtazaozdemir.github.io/snapdoc/images/og.png",
+      "description": "Save Google Drive document previews as PDF, Word, PowerPoint or images, with page ranges and quality options, all processed locally.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Does SnapDoc upload my documents anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Everything is processed locally in your browser. SnapDoc does not collect, transmit or store your documents or any personal data." } },
+        { "@type": "Question", "name": "Which formats can I export to?",
+          "acceptedAnswer": { "@type": "Answer", "text": "PDF, Word (.docx), PowerPoint (.pptx), and JPEG or PNG images, saved individually or as a single ZIP." } },
+        { "@type": "Question", "name": "Is the text in Word and PowerPoint exports editable?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not yet. Each page is placed as a full-page image. OCR for selectable text is planned for a future update." } },
+        { "@type": "Question", "name": "How do I get the sharpest result?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Zoom the Drive viewer to 150-200% before exporting. Drive then renders each page at a higher resolution and SnapDoc captures that detail." } }
+      ]
+    }
+    </script>
   </head>
   <body>
-    <div class="card">
-      <div class="logo"><span>S</span></div>
-      <h1>SnapDoc: Preview Exporter</h1>
-      <p class="tag">Save Google Drive document previews as PDF, Word, PowerPoint or images.</p>
-      <p class="desc">
-        A Chrome extension that turns the pages shown in a Google Drive document
-        preview into a PDF, Word, PowerPoint, or image file — all processed
-        locally in your browser, with nothing collected or uploaded.
-      </p>
-      <div class="links">
-        <a class="btn primary" href="privacy.html">Privacy Policy</a>
-        <a class="btn" href="terms.html">Terms of Use</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="brandmark" href="./"><img src="images/icon128.png" alt="" />SnapDoc</a>
+        <nav><a href="#guides">Guides</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a></nav>
       </div>
-      <footer>© 2026 SnapDoc. All rights reserved.</footer>
-    </div>
+    </header>
+
+    <main class="wrap">
+      <div class="hero">
+        <h1>Save Google Drive previews as PDF, Word, PowerPoint or images</h1>
+        <p>SnapDoc is a Chrome extension that turns the pages shown in a Google Drive document preview into a file you can keep, print, or drop into a report. Everything happens locally in your browser.</p>
+        <a class="btn primary" href="https://chromewebstore.google.com/detail/snapdoc-preview-exporter/olcbfnjipfnchjficmeajjaamajkojde">Add to Chrome, it's free</a>
+        <div class="note">Works in Chrome, Edge and other Chromium browsers.</div>
+      </div>
+
+      <img class="shot" src="images/screenshot_1_export.png" width="1280" height="800" alt="SnapDoc popup exporting a Google Drive document preview to PDF" />
+
+      <section>
+        <h2>What you can export</h2>
+        <div class="grid">
+          <div class="card"><h3>PDF</h3><p>One page per sheet, with A4, A3, A5, Letter, Legal or Tabloid sizes, portrait or landscape, and a lossless option for crisp text.</p></div>
+          <div class="card"><h3>Word (.docx)</h3><p>Each page placed as a full-page image, ready to drop into a document.</p></div>
+          <div class="card"><h3>PowerPoint (.pptx)</h3><p>Each page becomes its own slide.</p></div>
+          <div class="card"><h3>Images</h3><p>JPEG (Normal, High, Maximum) or lossless PNG, saved one by one or bundled into a ZIP.</p></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Made to be flexible</h2>
+        <div class="grid">
+          <div class="card"><h3>Page ranges</h3><p>Export just pages 20–50 instead of the whole document.</p></div>
+          <div class="card"><h3>Automatic detection</h3><p>File name and page count are picked up for you.</p></div>
+          <div class="card"><h3>Private by design</h3><p>No servers, no tracking. Files are generated on your own device.</p></div>
+        </div>
+      </section>
+
+      <img class="shot" src="images/screenshot_2_options.png" width="1280" height="800" alt="SnapDoc export options: format, quality, page size and page range" loading="lazy" />
+
+      <section>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>Open a document in Google Drive's preview.</li>
+          <li>For the sharpest output, zoom the viewer to 150–200%.</li>
+          <li>Click the SnapDoc icon, pick a format and page range, then press Export.</li>
+        </ol>
+      </section>
+
+      <section id="guides">
+        <h2>Guides</h2>
+        <div class="grid">
+          <div class="card"><h3><a href="guides/save-google-drive-preview-as-pdf.html">How to save a Google Drive preview as a PDF</a></h3><p>Step-by-step, including page sizes and quality settings.</p></div>
+          <div class="card"><h3><a href="guides/export-google-drive-preview-to-word-or-powerpoint.html">How to export a Drive preview to Word or PowerPoint</a></h3><p>Turn previewed pages into a .docx or a slide deck.</p></div>
+          <div class="card"><h3><a href="guides/save-google-drive-preview-pages-as-images.html">How to save Drive preview pages as images</a></h3><p>Export pages as JPEG or PNG, or as one ZIP.</p></div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>FAQ</h2>
+        <details><summary>Does SnapDoc upload my documents anywhere?</summary><p>No. Everything is processed locally in your browser. SnapDoc does not collect, transmit or store your documents or any personal data.</p></details>
+        <details><summary>Is the text in Word and PowerPoint exports editable?</summary><p>Not yet. Each page is placed as a full-page image. OCR for selectable text is planned for a future update.</p></details>
+        <details><summary>Does it work with Google Slides?</summary><p>Google Slides previews aren't supported yet.</p></details>
+        <details><summary>Can it access files I can't open?</summary><p>No. SnapDoc only works with pages already displayed in your browser, the same pages you can see and read. It doesn't bypass access controls or change sharing settings. Please respect copyright, confidentiality and your organization's policies.</p></details>
+      </section>
+
+      <div class="cta">
+        <h2 style="margin-top:0">Try SnapDoc</h2>
+        <a class="btn primary" href="https://chromewebstore.google.com/detail/snapdoc-preview-exporter/olcbfnjipfnchjficmeajjaamajkojde">Add to Chrome</a>
+        <div class="note">Enjoying it? A rating on the Chrome Web Store helps a lot.</div>
+      </div>
+    </main>
+
+    <footer class="bottom">
+      <div class="wrap">
+        <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a>
+        <div>© 2026 SnapDoc. SnapDoc is independent and not affiliated with Google. Google Drive is a trademark of Google LLC.</div>
+      </div>
+    </footer>
   </body>
 </html>
