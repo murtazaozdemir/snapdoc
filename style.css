@@ -23,7 +23,7 @@ a.btn.primary { background: var(--brand); border-color: var(--brand); color: #ff
 img.shot { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); box-shadow: 0 6px 30px rgba(0,0,0,.08); background: #fff; }
 section { padding: 36px 0; }
 section h2 { font-size: 24px; margin: 0 0 16px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
 .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
 .card h3 { font-size: 16px; margin: 0 0 6px; }
 .card p { margin: 0; color: #3c4043; font-size: 14px; }
