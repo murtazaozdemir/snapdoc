@@ -534,5 +534,79 @@ the parts that would otherwise be lost with this thread:
   are one fact seen from both ends — which is the clearest argument yet that the
   version-control decision below is the item that actually closes this loop.
 
+
+### 2026-11-30 — FIXED: the source is under version control, and pushed to a branch of the PUBLIC site repo
+
+`code-outside-the-repo` is **fixed**, by Murtaza's decision on both open
+questions this file had been carrying since 2026-11-21.
+
+**What was done**
+
+- **Repo at the folder ROOT** (`/Users/Shared/snapdoc/.git`), his choice of the
+  two locations — so it covers the extension, the audit record, `CLAUDE.md`,
+  `TODO.md` and `snapdoc-policy/`, not the extension alone. Root commit
+  `424afc7`, **49 files**, clean worktree.
+- **The six release zips are tracked**, his choice: 304K, and the only surviving
+  record of what `1.6.0`–`1.7.2` shipped, since no source history existed before
+  today. `snapdoc/.gitignore` now keeps `*.zip` out but negates
+  `snapdoc-[0-9]*.zip`, so build scratch still stays untracked.
+- **Root `.gitignore`** excludes `snapdoc-repo/` (its own remote), the
+  regenerable `AUDIT-BRIEF.md` (a weak-points map — `HANDOFF.md` step 1),
+  `.claude/settings.local.json` and `.DS_Store`. `node_modules/` and `dist/`
+  stay excluded by `snapdoc/.gitignore`.
+- **`AUDIT-REPLY.json` is now COMMITTED.** The protocol's "third case" is closed:
+  there is finally a repository here to hold the record.
+- **Checked before committing, not assumed:** no `.env`, `.pem` or `.key`
+  anywhere, and no api-key/token/password/bearer-shaped string in any first-party
+  source. Matches what `CLAUDE.md` claims.
+
+**The sandbox refusal, now measured one step further than `HANDOFF.md` warning 10
+records.** That warning cites `monitoro`'s counter-measurement that committing to
+an already-initialised repo works sandboxed. **It does not work here:**
+`git commit` was refused with `Unable to create '.git/index.lock': Operation not
+permitted`, exit 128, on a repo that had just been initialised. So in this folder
+*both* the init and the commit needed the sandbox explicitly disabled through this
+session's own permission gate. Never routed through the auditor or a peer.
+
+**Where it was pushed, and the destructive option that was declined.** Murtaza
+chose to push to the existing **public** `github.com/murtazaozdemir/snapdoc`
+rather than create a new private repo. Its `main` already holds the live
+marketing site, and this repo is an unrelated root commit, so `main → main` was
+possible only as a **force-push that would have erased the site, its history and
+`google04d5e4a59102332a.html`** — the Search Console file this project must never
+delete — and broken Pages. That was not done. The source went to a **new branch,
+`extension-source`**, which publishes it as he chose while destroying nothing and
+staying reversible (delete the branch).
+
+Verified against GitHub's API afterwards rather than from the push's exit code:
+`extension-source` = `424afc7`, **`main` still `7089d5b`**, `main`'s root still
+all 8 site files, and `murtazaozdemir.github.io/snapdoc/`, `/privacy.html` and
+`/google04d5e4a59102332a.html` all HTTP 200.
+
+**Three consequences that are now open items, created by this fix:**
+
+- [ ] **The clean source is PUBLIC, and `build.mjs`'s header now contradicts
+      reality.** It says *"Keep this repo and the clean source PRIVATE"*, and
+      minification exists to raise the cost of copy/rebrand. That rationale is
+      void for anything on `extension-source`. **Not edited here** — it is a
+      product-policy sentence and overriding it was Murtaza's call, not a tidy-up
+      for a session to make silently. Either update the header to say the source
+      is public deliberately, or move the branch to a private repo and delete it
+      here. Until one of those happens the file and the world disagree.
+- [ ] **`bugdetect` will now report `repo-record-names-a-subtree` instead.** Read
+      from `bd/probes/gitstate.py`: `_outside_but_versioned` returns `[]` only
+      while the folder root is *not* a repo, and the root is a repo now, so the
+      check fires against this app's record of `repo = snapdoc-repo`. Its
+      docstring says nothing in the portfolio fires it today — this app will be
+      the first. The remedy is on the auditor's side: its record for `snapdoc`
+      should point at the folder root. **This is not a regression**, it is the
+      same fact (two repos in one app folder) seen from the other end.
+- [ ] **`/Users/Shared/CLAUDE.md`'s mapping is stale.** It maps
+      `snapdoc → snapdoc/snapdoc-repo`, which was true when the root held no
+      repo. There are now **two**: the root (the extension and everything else)
+      and `snapdoc-repo/` (the public site, its own remote). Not edited — that
+      file is outside this session's writable paths and is backed up in
+      `reusable/machine/`, so it needs editing there plus `sync.sh`.
+
 - [ ] **medium** `gitstate` — `code-outside-the-repo` — 45 of 61 first-party files sit outside snapdoc-repo/ and no git tree covers them -- 10 of them code or config -- so every other answer this probe gives about snapdoc is about snapdoc-repo/ alone. Not counted above and worth more than its pl… <!-- bugdetect:fid snapdoc/gitstate/code-outside-the-repo -->
       - judged 2026-11-25: Re-verified today (2026-11-25) at the same commit the brief names, 7089d5b, and the finding is unchanged in every particular, so the 2026-11-21 reason below still stands rather than being restated: /Users/Shared/snapdoc still has no .git, t…
