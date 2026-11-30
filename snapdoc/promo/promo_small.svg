@@ -1,0 +1,28 @@
+<svg width="440" height="280" viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f7cff"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="440" height="280" fill="#ffffff"/>
+
+  <!-- logo mark -->
+  <svg x="36" y="92" width="96" height="96" viewBox="0 0 128 128">
+    <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#tile)"/>
+    <path d="M38 28 h30 l18 18 v49 a5 5 0 0 1 -5 5 h-43 a5 5 0 0 1 -5 -5 v-62 a5 5 0 0 1 5 -5 z" fill="#ffffff"/>
+    <path d="M68 28 v13 a5 5 0 0 0 5 5 h13 z" fill="#c7d2fe"/>
+    <rect x="45" y="58" width="34" height="5.5" rx="2.75" fill="#c7d2fe"/>
+    <rect x="45" y="70" width="34" height="5.5" rx="2.75" fill="#c7d2fe"/>
+    <rect x="45" y="82" width="22" height="5.5" rx="2.75" fill="#c7d2fe"/>
+    <circle cx="91" cy="93" r="20" fill="#f97316"/>
+    <circle cx="91" cy="93" r="9.5" fill="none" stroke="#ffffff" stroke-width="4"/>
+    <circle cx="91" cy="93" r="2.5" fill="#ffffff"/>
+    <rect x="83" y="80.5" width="9" height="5" rx="2.5" fill="#ffffff"/>
+  </svg>
+
+  <text x="156" y="120" font-family="DejaVu Sans, Arial, sans-serif" font-size="40" font-weight="700" fill="#202124">SnapDoc</text>
+  <text x="158" y="150" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#5f6368">Preview Exporter</text>
+  <text x="158" y="185" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#3c4043">Save Google Drive previews as</text>
+  <text x="158" y="207" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" fill="#3c4043">PDF, Word, PowerPoint or images.</text>
+</svg>

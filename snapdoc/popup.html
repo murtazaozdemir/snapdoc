@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        width: 320px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        margin: 0;
+        padding: 14px;
+        color: #202124;
+      }
+      h1 { font-size: 15px; margin: 0 0 2px; }
+      #docinfo { font-size: 11px; color: #5f6368; margin-bottom: 12px; min-height: 14px; }
+
+      .seclabel {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: #80868b;
+        font-weight: 600;
+        margin: 0 0 6px;
+      }
+      label { font-size: 12px; color: #5f6368; display: block; margin-bottom: 4px; }
+      input[type="text"], input[type="number"], select {
+        padding: 7px 8px; font-size: 13px; border: 1px solid #dadce0; border-radius: 6px;
+      }
+      input[type="text"], select { width: 100%; }
+      .field { margin-bottom: 12px; }
+      .range { display: flex; gap: 8px; }
+      .range input { width: 100%; }
+      .two { display: flex; gap: 8px; }
+      .two > div { flex: 1; }
+      .hint { font-size: 11px; color: #80868b; margin: 4px 0 0; line-height: 1.4; }
+
+      /* format picker */
+      .seg { display: flex; gap: 6px; margin-bottom: 14px; }
+      .seg button {
+        flex: 1; padding: 9px 2px; font-size: 12px; font-weight: 600;
+        border: 1px solid #dadce0; border-radius: 8px; background: #fff;
+        color: #3c4043; cursor: pointer;
+      }
+      .seg button.active { background: #4f7cff; border-color: #4f7cff; color: #fff; }
+
+      .divider { border: none; border-top: 1px solid #eee; margin: 4px 0 12px; }
+
+      .check { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #202124; }
+      .check input { margin: 0; }
+
+      #export {
+        width: 100%; padding: 11px; font-size: 14px; font-weight: 700;
+        border: none; border-radius: 8px; background: #4f7cff; color: #fff; cursor: pointer;
+      }
+      #export:disabled { opacity: .6; cursor: default; }
+      #cancel {
+        display: none; width: 100%; margin-top: 8px; padding: 9px;
+        font-size: 13px; font-weight: 600; border: none; border-radius: 8px;
+        background: #fce8e6; color: #c5221f; cursor: pointer;
+      }
+
+      #status { margin-top: 12px; font-size: 12px; color: #5f6368; min-height: 16px; line-height: 1.4; }
+      .note {
+        margin-top: 12px; font-size: 11px; color: #80868b; line-height: 1.4;
+        border-top: 1px solid #eee; padding-top: 8px;
+      }
+
+      .tip {
+        position: relative; background: #fef7e0; border: 1px solid #fdd663;
+        border-radius: 8px; padding: 8px 26px 8px 10px; margin-bottom: 14px;
+        font-size: 11.5px; line-height: 1.45; color: #5f4c00;
+      }
+      .tip b { color: #3c2f00; }
+      .tip .x {
+        position: absolute; top: 5px; right: 7px; cursor: pointer;
+        color: #9a7b00; font-size: 13px; line-height: 1; border: none; background: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>SnapDoc <span style="font-weight:400;color:#5f6368;">Preview Exporter</span></h1>
+    <div id="docinfo">Reading document…</div>
+
+    <div class="tip" id="tip">
+      <button class="x" id="tipClose" title="Dismiss">✕</button>
+      💡 <b>Sharper output:</b> zoom the Drive viewer to <b>150–200%</b> before exporting.
+    </div>
+
+    <!-- STEP 1: choose output -->
+    <p class="seclabel">1 · Export as</p>
+    <div class="seg" id="formatSeg">
+      <button data-fmt="pdf" class="active" title="PDF document">PDF</button>
+      <button data-fmt="docx" title="Word document">Word</button>
+      <button data-fmt="pptx" title="PowerPoint">PPT</button>
+      <button data-fmt="images" title="Image files">Images</button>
+    </div>
+
+    <hr class="divider" />
+
+    <!-- STEP 2: options -->
+    <p class="seclabel">2 · Options</p>
+
+    <div class="field">
+      <label for="filename">File name</label>
+      <input type="text" id="filename" value="snapdoc-export" />
+    </div>
+
+    <div class="field">
+      <label>Pages (optional)</label>
+      <div class="range">
+        <input type="number" id="start" min="1" placeholder="From" />
+        <input type="number" id="end" min="1" placeholder="To" />
+      </div>
+      <p class="hint">Leave blank for the whole document. e.g. 20–50.</p>
+    </div>
+
+    <div class="field">
+      <label for="format">Image encoding</label>
+      <select id="format">
+        <option value="jpeg" selected>JPEG — smaller files</option>
+        <option value="png">PNG — lossless, crisp text</option>
+      </select>
+    </div>
+
+    <div class="field" id="qualityRow">
+      <label for="quality">JPEG quality</label>
+      <select id="quality">
+        <option value="0.85">Normal (smaller file)</option>
+        <option value="0.95" selected>High (recommended)</option>
+        <option value="0.98">Maximum (largest file)</option>
+      </select>
+    </div>
+
+    <!-- PDF-only -->
+    <div class="field" id="pdfOptions">
+      <div class="two">
+        <div>
+          <label for="pageSize">Page size</label>
+          <select id="pageSize">
+            <option value="original" selected>Original (fit image)</option>
+            <option value="a4">A4</option>
+            <option value="a3">A3</option>
+            <option value="a5">A5</option>
+            <option value="letter">Letter</option>
+            <option value="legal">Legal</option>
+            <option value="tabloid">Tabloid</option>
+          </select>
+        </div>
+        <div>
+          <label for="orientation">Orientation</label>
+          <select id="orientation">
+            <option value="auto" selected>Auto</option>
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- images-only -->
+    <div class="field" id="zipRow">
+      <label class="check">
+        <input type="checkbox" id="zip" checked />
+        Bundle images into a single ZIP
+      </label>
+    </div>
+
+    <!-- word/ppt note -->
+    <p class="hint" id="ooxmlNote" style="margin-bottom:12px;display:none;">
+      Word/PowerPoint embed each page as an image (not editable text — that needs OCR).
+    </p>
+
+    <button id="export">Export PDF</button>
+    <button id="cancel">Cancel</button>
+
+    <div id="status"></div>
+    <div class="note">
+      Captures only pages displayed in the open preview. Respect copyright,
+      confidentiality and licensing of anything you export. SnapDoc is not
+      affiliated with or endorsed by Google. Google Drive is a trademark of
+      Google LLC.
+      <div style="margin-top:6px;">
+        <a href="privacy.html" target="_blank" style="color:#4f7cff;text-decoration:none;">Privacy Policy</a>
+        &nbsp;·&nbsp;
+        <a href="terms.html" target="_blank" style="color:#4f7cff;text-decoration:none;">Terms of Use</a>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

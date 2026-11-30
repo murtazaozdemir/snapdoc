@@ -1,0 +1,8 @@
+node_modules/
+dist/
+# Build scratch zips stay out, but the NUMBERED RELEASE zips are tracked on
+# purpose: no source history existed before 2026-11-30, so snapdoc-1.6.0 ..
+# 1.7.2 are the only surviving record of what those releases shipped.
+*.zip
+!snapdoc-[0-9]*.zip
+.DS_Store

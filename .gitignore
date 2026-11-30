@@ -1,0 +1,13 @@
+# The nested clone of github.com/murtazaozdemir/snapdoc -- the PUBLIC marketing
+# site, which has its own remote and its own release path (a push there deploys
+# GitHub Pages immediately). Tracking it here would nest one repo inside another.
+snapdoc-repo/
+
+# A map of this app's weak points, written by /Users/Shared/bugdetector.
+# Regenerable any time with `bugdetect brief snapdoc --write`. Never commit it.
+AUDIT-BRIEF.md
+
+# Local permission allowlists for this machine's Claude Code session.
+.claude/settings.local.json
+
+.DS_Store
