@@ -593,7 +593,7 @@ all 8 site files, and `murtazaozdemir.github.io/snapdoc/`, `/privacy.html` and
       for a session to make silently. Either update the header to say the source
       is public deliberately, or move the branch to a private repo and delete it
       here. Until one of those happens the file and the world disagree.
-- [ ] **`bugdetect` will now report `repo-record-names-a-subtree` instead.** Read
+- [x] **`bugdetect` will now report `repo-record-names-a-subtree` instead.** Read
       from `bd/probes/gitstate.py`: `_outside_but_versioned` returns `[]` only
       while the folder root is *not* a repo, and the root is a repo now, so the
       check fires against this app's record of `repo = snapdoc-repo`. Its
@@ -601,6 +601,13 @@ all 8 site files, and `murtazaozdemir.github.io/snapdoc/`, `/privacy.html` and
       the first. The remedy is on the auditor's side: its record for `snapdoc`
       should point at the folder root. **This is not a regression**, it is the
       same fact (two repos in one app folder) seen from the other end.
+      — **Closed 2026-12-01: the auditor did exactly that, before the check ever
+      fired.** The 2026-12-01 brief prints `Repo: /Users/Shared/snapdoc` and says
+      in its own header that the record "therefore names no `repo`: it used to say
+      `snapdoc-repo`, which was correct only while the root was not a repository."
+      No `repo-record-names-a-subtree` finding was raised against this app. The
+      prediction was right and the remedy was applied on the side that owned it;
+      nothing is outstanding here.
 - [ ] **`/Users/Shared/CLAUDE.md`'s mapping is stale.** It maps
       `snapdoc → snapdoc/snapdoc-repo`, which was true when the root held no
       repo. There are now **two**: the root (the extension and everything else)
@@ -610,3 +617,75 @@ all 8 site files, and `murtazaozdemir.github.io/snapdoc/`, `/privacy.html` and
 
 - [ ] **medium** `gitstate` — `code-outside-the-repo` — 45 of 61 first-party files sit outside snapdoc-repo/ and no git tree covers them -- 10 of them code or config -- so every other answer this probe gives about snapdoc is about snapdoc-repo/ alone. Not counted above and worth more than its pl… <!-- bugdetect:fid snapdoc/gitstate/code-outside-the-repo -->
       - judged 2026-11-25: Re-verified today (2026-11-25) at the same commit the brief names, 7089d5b, and the finding is unchanged in every particular, so the 2026-11-21 reason below still stands rather than being restated: /Users/Shared/snapdoc still has no .git, t…
+
+### 2026-12-01 — fifth judgement pass: one finding, about the brief itself
+
+`bugdetect brief snapdoc` came back with **one** open finding, and it was about
+this app's audit paperwork rather than its code:
+
+- `audit-brief-stale` / `snapdoc/auditfiles/audit-brief-describes-an-older-commit:AUDIT-BRIEF.md`
+  (info) — the `AUDIT-BRIEF.md` on disk was stamped `7089d5b`, which is not a
+  commit in this repository.
+
+**Judged `fixed` (a re-check request, not a verdict — `fixed` is only ever
+settled by the next `run`).** The probe was right in substance, not just
+defensibly cautious, and the diagnosis it offered was the correct one:
+
+- `git cat-file -e 7089d5b^{commit}` in this repo exits **128**, *"Not a valid
+  object name"* — so the stamp really is foreign here;
+- it is `snapdoc-repo`'s **HEAD** (*"Fit the four export-format cards on one
+  row"*) — the nested public marketing-site repo one level down. So
+  `auditfiles._staleness`'s "most likely another repository's" branch named the
+  cause exactly.
+- The cause is this folder's two-repos fact plus ordering, nothing more: the
+  brief the probe read was written on **2026-11-25**, while this app's record
+  still named `snapdoc-repo` as the repo, so it carried that repo's HEAD.
+  `bugdetect brief snapdoc --write` overwrote it. `AUDIT-BRIEF.md` now stamps
+  `cff050c`, which is `git rev-parse --short HEAD` exactly.
+
+**The part worth keeping, because it decides whether this class recurs in any app
+that completes the protocol.** A judgement pass must commit, which moves HEAD
+past the brief's own stamp — so the finding would be structurally unfixable were
+it not for a carve-out in `_staleness`: a stamp that is an **ancestor** of HEAD
+with every changed file inside `{AUDIT-REPLY.json, AUDIT-BRIEF.md, TODO.md}` is
+treated as fresh. That carve-out is load-bearing, and the consequence is a
+discipline, not a detail: **this pass's commit contains only `AUDIT-REPLY.json`
+and `TODO.md`, deliberately.** A session that lets one source file ride along in
+the same commit hands itself back this finding on the next run and will read it
+as the brief being wrong.
+
+The probe's other three questions are in the intended state here, measured
+rather than assumed: `AUDIT-BRIEF.md` untracked **and** gitignored,
+`AUDIT-REPLY.json` tracked and not ignored. Nothing owed on
+`audit-brief-tracked`, `audit-brief-not-gitignored` or `audit-reply-gitignored`.
+
+**Nothing was changed in the extension for this pass** — there was nothing in the
+code to change. The four fixes from the 2026-11-21 and 2026-11-30 passes were
+re-verified in the tree at `cff050c` before concluding that, and all four hold:
+
+| Checked | Result |
+|---|---|
+| `oxlint` over all 7 sources | **0 warnings, 0 errors** |
+| `node --check` on all 7 | clean |
+| `mimeFor` anywhere in first-party JS | absent |
+| `popup.js:23` | `(tab.url \|\| "").startsWith("https://drive.google.com/")` |
+| unread `catch` bindings | gone — 5 are `catch {}`, the one at 212 still binds `e` and reads it |
+| the split | `content.js` 375 + `detect.js` 175 + `encode.js` 75 |
+| both injection points | `popup.js:33` lists all six files; `build.mjs:38` lists `detect.js` |
+
+**Still not verified, and still the honest gap:** none of this is the running
+extension. No pass in this app has ever loaded it against a real Drive preview,
+and the 2026-12-01 brief makes the same point from the auditor's side — every
+probe reads source and configuration, so a defect that only exists when the
+thing runs is invisible to all fifteen of them and always will be.
+
+**Carried forward unchanged** — the two open consequences of the version-control
+fix: `build.mjs`'s "keep this repo and the clean source PRIVATE" header still
+contradicts the public `extension-source` branch (Murtaza's call, not a
+session's), and `/Users/Shared/CLAUDE.md` still maps `snapdoc →
+snapdoc/snapdoc-repo` at line 81. The second was re-checked today rather than
+assumed: the mapping is still there, and `/Users/Shared/` is still outside this
+session's writable paths (`touch /Users/Shared/.wtest` → *Operation not
+permitted*), so it cannot be fixed from here. It needs the edit in
+`reusable/machine/CLAUDE-shared.md` plus `sync.sh`, or a session with write
+access to the live file.
