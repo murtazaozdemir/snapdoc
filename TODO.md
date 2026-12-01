@@ -703,3 +703,47 @@ here" is a property worth recording. What survives is the instruction the
 warning already gives — **try the commit and read the error** — and the reason
 it matters is that two sessions have now each generalised one observation of
 this into a rule, in opposite directions.
+
+### 2026-12-01 — the stale brief closed, and the one finding now open is a push
+
+The auditor ingested this pass (`bugdetect reply snapdoc`: recorded 0, settled 5,
+re-check 1) and `audit-brief-stale` is **closed**. Two things came out of it that
+belong here:
+
+- **It exposed a bug on the auditor's side, and it was this class's real reason
+  for never closing anywhere.** `classify.hidden_from_scan` returned "hidden"
+  for any gitignored file *before* asking which probe was reporting — and
+  `AUDIT-BRIEF.md` is gitignored on purpose, so `auditfiles` could never close
+  a finding about it in any app. Fixed there with a `DIRECT_READ_PROBES`
+  exemption plus a test that fails if it is reverted; the finding has now
+  resolved in `snapdoc`, `amazonads`, `threadsnap` and `aistoreaudit`. Worth
+  recording because the finding looked like a paperwork nit in this app and was
+  a portfolio-wide defect in the tool.
+- **`HANDOFF.md` took both points sent from here.** Warning 10 no longer makes
+  any per-folder claim about sandboxed git writes — it now says to try the write
+  and read the error, then use the session's own permission gate. Step 4 gained
+  the rule this pass had to work out for itself: commit the reply on its own,
+  with only `AUDIT-REPLY.json`, `AUDIT-BRIEF.md` and `TODO.md`, or the
+  stale-brief finding comes straight back.
+
+- [ ] **medium** `gitstate` — `unpushed-commits` — 2 commits on HEAD are ahead of the last-known upstream ref. <!-- bugdetect:fid snapdoc/gitstate/unpushed-commits -->
+      - judged 2026-12-01, state **`open`** — real, confirmed, and deliberately
+        left standing because the remedy is **Murtaza's call, not a session's**.
+        Confirmed with the check the finding itself names rather than from the
+        tracking ref: `git ls-remote --heads origin extension-source main` gives
+        `extension-source = cff050c…` and `main = 7089d5b…` against local HEAD
+        `35047d3`, so the two commits really are absent from the remote. (The
+        probe's caveat about a commit pushed from another machine cannot apply —
+        both were made in this session, on this disk.)
+        **The two commits are `d3108fb` and `35047d3`, touching only
+        `AUDIT-REPLY.json` and `TODO.md`** — 106 insertions, no extension
+        source, no build config — so the push carries this pass's audit record
+        and no product change. The reason it waits: that branch is on the
+        **public** `github.com/murtazaozdemir/snapdoc`, and pushing publishes
+        this file, which Rule 25 makes this app's own weak-point list.
+        `AUDIT-BRIEF.md` is gitignored for exactly that reason, and TODO.md is a
+        deliberate exception already accepted once when `cff050c` was pushed —
+        but that is not consent to the next push. Nothing is at risk while it
+        waits: the commits are on disk, and the next run closes this as soon as
+        he pushes. The command is
+        `git -C /Users/Shared/snapdoc push origin extension-source`.
