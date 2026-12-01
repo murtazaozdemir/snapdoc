@@ -689,3 +689,17 @@ session's writable paths (`touch /Users/Shared/.wtest` → *Operation not
 permitted*), so it cannot be fixed from here. It needs the edit in
 `reusable/machine/CLAUDE-shared.md` plus `sync.sh`, or a session with write
 access to the live file.
+
+**One measurement that contradicts this file's own entry from two days ago, and
+belongs in `HANDOFF.md` warning 10.** On 2026-11-30 this folder reported that
+`git commit` is refused sandboxed here — *"Unable to create
+'/Users/Shared/snapdoc/.git/index.lock': Operation not permitted"*, exit 128 —
+which was itself written as a correction to `monitoro`'s counter-measurement
+that commits work. **Today, 2026-12-01, in the same folder and the same
+sandbox, `git add` and `git commit` both exited 0 with nothing disabled**
+(commit `d3108fb`). So the refusal is not even stable per folder: it varies
+between sessions in the same one. Neither "it works here" nor "it is refused
+here" is a property worth recording. What survives is the instruction the
+warning already gives — **try the commit and read the error** — and the reason
+it matters is that two sessions have now each generalised one observation of
+this into a rule, in opposite directions.
