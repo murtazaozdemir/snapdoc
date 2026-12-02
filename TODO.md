@@ -765,3 +765,35 @@ belong here:
         So the audit record is now public on that branch by his explicit choice.
         `AUDIT-BRIEF.md` remains gitignored and unpublished; that has not
         changed and should not.
+
+### 2026-12-01 — closed: 0 open findings, and why the content.js split still stands
+
+`reply snapdoc` then `run --app snapdoc` on the auditor's side: nothing left to
+record, 5 already settled, the unpushed row re-checked and **fixed by
+measurement**. **0 open findings.** Nothing is owed in either direction.
+
+**One thing that would mislead the next reader of this file, so it is recorded
+here rather than left to be rediscovered.** The fid
+`snapdoc/size/over-500-lines:snapdoc/content.js` no longer exists in the
+auditor's ledger — not because of anything done here, but because its commit
+`6ddfaf1` **raised that probe's limit from 500 lines to 800**. So the finding
+that prompted the 2026-11-21 split of `content.js` would not fire today: the
+file was 569 lines.
+
+**That does not make the split wrong, and the distinction matters.** It was
+justified on Rule 26 step 1 and the reasons were written down at the time —
+three of its triggers fired: distinct sections (overlay, detection, capture,
+encoding, download, dispatch), logic mixed with display, and a 128-line message
+handler sitting far from every helper it called. The 500-line count was the
+smoke alarm that pointed at the file, never the argument for splitting it. The
+result stands on its own terms: `content.js` 375, `detect.js` 175, `encode.js`
+75, each with one responsibility, and `0` oxlint diagnostics across all seven
+sources.
+
+**The row is deliberately NOT deleted from `AUDIT-REPLY.json`,** though the
+auditor said either way is harmless. That row holds the only written record of
+*why* a 569-line file was split and of the HANDOFF warning-3 measurement taken
+from it (that the predicted `no-unused-vars` cascade did not happen here,
+because this extension already hands work between injected classic scripts
+through explicit `window.__DPE_*` properties). Dropping the row to tidy a fid
+that no longer resolves would throw that away to save a line.
