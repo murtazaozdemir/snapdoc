@@ -726,7 +726,7 @@ belong here:
   with only `AUDIT-REPLY.json`, `AUDIT-BRIEF.md` and `TODO.md`, or the
   stale-brief finding comes straight back.
 
-- [ ] **medium** `gitstate` — `unpushed-commits` — 2 commits on HEAD are ahead of the last-known upstream ref. <!-- bugdetect:fid snapdoc/gitstate/unpushed-commits -->
+- [x] **medium** `gitstate` — `unpushed-commits` — 2 commits on HEAD are ahead of the last-known upstream ref. <!-- bugdetect:fid snapdoc/gitstate/unpushed-commits -->
       - judged 2026-12-01, state **`open`** — real, confirmed, and deliberately
         left standing because the remedy is **Murtaza's call, not a session's**.
         Confirmed with the check the finding itself names rather than from the
@@ -747,3 +747,21 @@ belong here:
         waits: the commits are on disk, and the next run closes this as soon as
         he pushes. The command is
         `git -C /Users/Shared/snapdoc push origin extension-source`.
+      - **CLOSED 2026-12-01: pushed, by Murtaza's own decision when it was put to
+        him.** That decision was the only thing that could close this; the `open`
+        verdict above is superseded, not withdrawn, and the reasoning for leaving
+        it open stands as written.
+        Verified at the remote rather than from the push's exit code — this
+        folder's own rule, and the portfolio's after two silent deploy failures:
+        `git ls-remote --heads origin` gives `extension-source =
+        f4ed6c5508b2e2a276b175a8bd5fbe05251664f7`, equal to local HEAD, and
+        `git rev-list --count @{upstream}..HEAD` is 0 after a fetch.
+        **What was deliberately not done:** only `extension-source` was pushed.
+        `main` is still `7089d5b0543bfeb5172589976fb3373ebdb20c96`, there was no
+        force anywhere, and after the push the live site, `/privacy.html` and
+        `/google04d5e4a59102332a.html` all answer **200**. Pages serves from
+        `main` and `main` did not move — which was the entire risk the
+        2026-11-30 pass identified when it declined `main → main`.
+        So the audit record is now public on that branch by his explicit choice.
+        `AUDIT-BRIEF.md` remains gitignored and unpublished; that has not
+        changed and should not.
