@@ -16,7 +16,6 @@ here come from treating them as one app.**
 |---|---|---|---|
 | **The extension** | `SnapDoc: Preview Exporter`, Chrome MV3, v1.7.3 | `snapdoc/` | Zip `dist/` → Chrome Web Store |
 | **The site** | Static marketing + legal pages | `snapdoc-repo/` | Push to `main` → GitHub Pages |
-| **`snapdoc-policy/`** | **Superseded.** A duplicate — see *Deliberate exceptions* | `snapdoc-policy/` | Ships nowhere |
 
 The extension saves the pages **currently rendered** in a Google Drive document
 preview as PDF, Word, PowerPoint, images or a ZIP, with page range, JPEG/PNG
@@ -201,15 +200,12 @@ reconstructed from here:
    Follow it rather than adding bare globals — doing so is also what kept the
    2026-11-21 split of `content.js` from producing a cascade of false
    `no-unused-vars` findings.
-3. **`snapdoc-policy/` is a superseded duplicate, kept not deleted.** Its README
-   describes publishing the legal pages to a separate public `snapdoc-policy`
-   repo; that never happened — the pages went into the `snapdoc` repo instead. Its
-   `privacy.html` and `terms.html` are **byte-identical** to `snapdoc-repo/`'s.
-   It is retained because `/Users/Shared/CLAUDE.md` forbids deleting anything
-   under `/Users/Shared`. **Do not edit it and do not treat it as a source** —
-   `snapdoc-repo/` is what is published.
-4. **The legal pages exist in three copies, in two versions.** `snapdoc/`'s
-   bundled copies differ from the two published ones in brand colour and — the
+3. **`snapdoc-policy/` was removed on 2026-12-23** at Murtaza's request, with
+   `snapdoc/PRIVACY_POLICY.md`. It was an unused duplicate (its pages were
+   byte-identical to `snapdoc-repo/`'s, its planned separate repo never existed,
+   and nothing linked to it). Both are recoverable from git history.
+4. **The legal pages exist in two copies, in two versions.** `snapdoc/`'s
+   bundled copies differ from the published ones in brand colour and — the
    part that matters — the bundled copy carries a Google non-affiliation /
    trademark disclaimer that the **published** page does not. Tracked in
    `TODO.md`; not a deliberate choice, just unsynced.
